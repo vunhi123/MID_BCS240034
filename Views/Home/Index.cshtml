@@ -1,0 +1,32 @@
+@model IEnumerable<string>
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center mb-4">
+    <h1>Welcome to MID_BCS240034</h1>
+    <p class="lead">Chọn một tác vụ từ menu hoặc xem các sự kiện nổi bật dưới đây.</p>
+</div>
+
+<div class="row">
+    @if (Model != null && Model.Any())
+    {
+        foreach (var url in Model)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <img src="@url" class="card-img-top" />
+                    <div class="card-body">
+                        <a asp-controller="Event_BCS240034" asp-action="Index" class="btn btn-primary">Xem sự kiện</a>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <p>No images available yet.</p>
+        </div>
+    }
+</div>
